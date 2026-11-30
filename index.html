@@ -368,7 +368,7 @@ tr.leg-total td{font-weight:900;color:var(--gold);background:rgba(255,213,61,.06
 .tour-leader>b{font-size:25px;color:var(--gold);line-height:1}
 .tour-leader>small{font-size:10px;overflow-wrap:anywhere}
 .tour-champion{padding:24px;margin-top:14px;text-align:center;border:1px solid rgba(255,213,61,.5);border-radius:15px;background:radial-gradient(circle,rgba(255,213,61,.14),rgba(21,25,43,.6))}
-.tour-champion>div{font-size:42px}.tour-champion>span{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:950}.tour-champion h2{margin-top:8px;font-size:22px}
+.tour-champion .tour-trophy-logo{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 0 12px rgba(255,213,61,.35))}.tour-hero-champion{display:flex;align-items:center;gap:8px}.tour-hero-champion .tour-trophy-logo{width:30px;height:30px;object-fit:contain;flex:0 0 30px;vertical-align:middle}.tour-champion>span{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:950}.tour-champion h2{margin-top:8px;font-size:22px}
 @media(max-width:650px){.tour-hero{padding:18px 14px}.tour-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-matchday{padding:10px}.tour-group-day{padding:9px}.tour-match-teams{gap:4px}.tour-match-score{font-size:15px;padding:5px 7px}.tour-content-heading h2{font-size:17px}}
 
 .md-h2h-table{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.16)}
@@ -3861,7 +3861,7 @@ function tournamentKnockoutHTML(t){
     html+='</div>';
   }
   html+='</section>';
-  if(t.completed&&t.winner)html+='<div class="tour-champion"><div>🏆</div><span>TOURNAMENT CHAMPION</span><h2>'+teamLink(teamById(t.winner),34)+'</h2></div>';
+  if(t.completed&&t.winner)html+='<div class="tour-champion"><img class="tour-trophy-logo" src="https://cdn.discordapp.com/attachments/1567155067843514459/1576798636589719684/d7dda6da-ccb3-4e50-a14f-5cf8dd19a9c1.png?ex=6b0e3baa&is=6b0cea2a&hm=11948d7a871ed9dc812342231e1d699e75450c3b59458fdc5a7fb73c9eb8edd7" alt="Tournament trophy"><span>TOURNAMENT CHAMPION</span><h2>'+teamLink(teamById(t.winner),34)+'</h2></div>';
   return html;
 }
 function tournamentDetail(t){
@@ -3878,7 +3878,7 @@ function tournamentDetail(t){
     '<div class="tour-hero-stats"><div><b>' + t.teams.length + '</b><span>TEAMS</span></div><div><b>' + t.groups.length +
     '</b><span>GROUPS</span></div><div><b>' + schedule.length + '</b><span>GROUP MATCHDAYS</span></div><div><b>' +
     playedCount + '/' + allFixtures.length + '</b><span>MATCHES PLAYED</span></div></div>' +
-    (t.completed && t.winner ? '<div class="tour-hero-champion">🏆 Champion: ' + teamLink(teamById(t.winner),28) + '</div>' : '') +
+    (t.completed && t.winner ? '<div class="tour-hero-champion"><img class="tour-trophy-logo" src="https://cdn.discordapp.com/attachments/1567155067843514459/1576798636589719684/d7dda6da-ccb3-4e50-a14f-5cf8dd19a9c1.png?ex=6b0e3baa&is=6b0cea2a&hm=11948d7a871ed9dc812342231e1d699e75450c3b59458fdc5a7fb73c9eb8edd7" alt="Tournament trophy">Champion: ' + teamLink(teamById(t.winner),28) + '</div>' : '') +
     '</section><div class="tour-page-actions"><button class="btn sm" data-act="tournament:back">← Tournament Directory</button><div class="head-actions">' +
     (app.isAdmin && t.phase==='group' ? '<button class="btn sm lime" data-act="tournament:advance" data-id="' + t.id + '" ' + (groupComplete(t)?'':'disabled') + '>➡️ Advance to Knockout</button>' : '') +
     (app.isAdmin ? '<button class="btn sm danger" data-act="tournament:del" data-id="' + t.id + '">🗑️ Delete Tournament</button>' : '') +
